@@ -1,0 +1,23 @@
+@startuml
+!include ../themes/_apply.puml
+
+LAYOUT_LEFT_RIGHT()
+title Shop: container diagram
+
+Person(customer, "Customer")
+
+System_Boundary(shop, "Shop") {
+  Container(web, "Web app", "React", "Browse and order")
+  Container(api, "API", "Go", "Business logic", $tags="critical")
+  ContainerDb(db, "Database", "PostgreSQL", "Products and orders")
+}
+
+System_Ext(mail, "Email provider", "Delivers order confirmations")
+
+Rel(customer, web, "Uses", "HTTPS")
+Rel(web, api, "Calls", "JSON/HTTPS")
+Rel(api, db, "Reads and writes", "SQL")
+Rel(api, mail, "Sends emails", "SMTP", $tags="async")
+
+SHOW_LEGEND()
+@enduml

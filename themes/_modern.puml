@@ -1,0 +1,47 @@
+' The design shared by every theme: rounded tinted cards, dark-on-light (or
+' light-on-dark) text, coloured outlines. Themes only supply the colours.
+
+' Shape and type. A theme may set any of these itself to override them.
+' FONT_FALLBACK and FONT_GENERIC are for SVG readers who do not have FONT_NAME.
+!$ROUNDED_STYLE ?= 1
+!$ROUNDED_BOX_SIZE ?= 16
+!$CORNER_RADIUS ?= 16
+!$TITLE_FONT_SIZE ?= 20
+!$FONT_NAME ?= "Inter"
+!$FONT_FALLBACK ?= "Helvetica"
+!$FONT_GENERIC ?= "sans-serif"
+' Empty keeps PlantUML's own line thickness.
+!$LINE_THICKNESS ?= ""
+
+' Text, arrows, boundaries, legend
+!$ELEMENT_FONT_COLOR = $THEME_INK
+!$ARROW_COLOR = $THEME_MUTED
+!$BOUNDARY_COLOR = $THEME_MUTED
+!$BOUNDARY_BG_COLOR = $THEME_PANEL
+!$LEGEND_TITLE_COLOR = $THEME_INK
+
+' People: solid, so the start of each flow stands out
+!$PERSON_BORDER_COLOR = $THEME_OUTLINE
+
+' External elements: plain cards, so your own system carries the colour
+!$EXTERNAL_PERSON_BG_COLOR = $THEME_CARD
+!$EXTERNAL_PERSON_FONT_COLOR = $THEME_MUTED
+!$EXTERNAL_PERSON_BORDER_COLOR = $THEME_OUTLINE
+!$EXTERNAL_SYSTEM_BG_COLOR = $THEME_CARD
+!$EXTERNAL_SYSTEM_FONT_COLOR = $THEME_MUTED
+!$EXTERNAL_SYSTEM_BORDER_COLOR = $THEME_OUTLINE
+!$EXTERNAL_CONTAINER_BG_COLOR = $THEME_CARD
+!$EXTERNAL_CONTAINER_FONT_COLOR = $THEME_MUTED
+!$EXTERNAL_CONTAINER_BORDER_COLOR = $THEME_OUTLINE
+!$EXTERNAL_COMPONENT_BG_COLOR = $THEME_CARD
+!$EXTERNAL_COMPONENT_FONT_COLOR = $THEME_MUTED
+!$EXTERNAL_COMPONENT_BORDER_COLOR = $THEME_OUTLINE
+
+' Deployment nodes
+!$NODE_BG_COLOR = $THEME_CARD
+!$NODE_FONT_COLOR = $THEME_INK
+!$NODE_BORDER_COLOR = $THEME_OUTLINE
+
+' Legend texts of the tags. A lang/ file may translate them.
+!$CRITICAL_LEGEND_TEXT ?= "Business critical"
+!$ASYNC_LEGEND_TEXT ?= "Asynchronous"

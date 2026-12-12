@@ -1,0 +1,40 @@
+' Included once by every diagram. Loads the theme, then C4, then shared styles.
+
+' 1. Theme variables: must come BEFORE the C4 library.
+'    The Makefile passes -DTHEME=<name>; editor previews fall back to modern.
+!if %variable_exists("THEME")
+  !include %get_variable_value("THEME").puml
+!else
+  !include modern.puml
+!endif
+
+' Turn the theme's palette into C4 colours.
+!include _modern.puml
+
+' 2. C4 library (Component also loads Container and Context).
+!include <C4/C4_Component>
+
+' Draw people as vector outlines: C4's default icon is a bitmap, blurry in SVG.
+SHOW_PERSON_OUTLINE()
+
+' 3. Styles shared by all themes: must come AFTER the C4 library.
+skinparam backgroundColor $THEME_PAGE
+skinparam titleFontColor $THEME_INK
+skinparam titleFontSize $TITLE_FONT_SIZE
+' Quote each font name separately, but not the generic family. Otherwise
+' PlantUML reads the list as one name and measures text with the wrong font.
+skinparam defaultFontName "$FONT_NAME", "$FONT_FALLBACK", $FONT_GENERIC
+skinparam shadowing false
+skinparam nodesep 60
+skinparam ranksep 70
+skinparam roundCorner $CORNER_RADIUS
+!if ($LINE_THICKNESS != "")
+  skinparam rectangleBorderThickness $LINE_THICKNESS
+  skinparam databaseBorderThickness $LINE_THICKNESS
+  skinparam queueBorderThickness $LINE_THICKNESS
+  skinparam personBorderThickness $LINE_THICKNESS
+  skinparam arrowThickness $LINE_THICKNESS
+!endif
+
+AddElementTag("critical", $bgColor=$CRITICAL_BG_COLOR, $fontColor=$CRITICAL_FONT_COLOR, $borderColor=$CRITICAL_BORDER_COLOR, $legendText=$CRITICAL_LEGEND_TEXT)
+AddRelTag("async", $textColor=$ASYNC_COLOR, $lineColor=$ASYNC_COLOR, $lineStyle=DashedLine(), $legendText=$ASYNC_LEGEND_TEXT)

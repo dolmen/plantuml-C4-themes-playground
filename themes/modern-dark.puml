@@ -1,0 +1,29 @@
+' Theme: modern-dark (modern on a dark canvas: deep fills, bright outlines, inverted people)
+' Palette only. The design itself is in _modern.puml.
+
+' Neutrals: canvas, boundary fill, external fill, main text, other text, outlines
+!$THEME_PAGE = "#18181B"
+!$THEME_PANEL = "#27272A"
+!$THEME_CARD = "#18181B"
+!$THEME_INK = "#FAFAFA"
+!$THEME_MUTED = "#D4D4D8"
+!$THEME_OUTLINE = "#A1A1AA"
+
+' C4 levels: fill, text, outline
+!$PERSON_BG_COLOR = "#F4F4F5"
+!$PERSON_FONT_COLOR = "#18181B"
+!$SYSTEM_BG_COLOR = "#312E81"
+!$SYSTEM_FONT_COLOR = "#E0E7FF"
+!$SYSTEM_BORDER_COLOR = "#818CF8"
+!$CONTAINER_BG_COLOR = "#0C4A6E"
+!$CONTAINER_FONT_COLOR = "#E0F2FE"
+!$CONTAINER_BORDER_COLOR = "#38BDF8"
+!$COMPONENT_BG_COLOR = "#134E4A"
+!$COMPONENT_FONT_COLOR = "#CCFBF1"
+!$COMPONENT_BORDER_COLOR = "#2DD4BF"
+
+' Tags
+!$CRITICAL_BG_COLOR = "#881337"
+!$CRITICAL_FONT_COLOR = "#FFE4E6"
+!$CRITICAL_BORDER_COLOR = "#FB7185"
+!$ASYNC_COLOR = "#C4B5FD"

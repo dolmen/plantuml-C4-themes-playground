@@ -1,0 +1,80 @@
+@startuml hpc-boreal-c4
+!include ../lang/fr.puml
+!include ../themes/_apply.puml
+
+LAYOUT_TOP_DOWN()
+
+title Boréal (système HPC fictif) - Diagramme de conteneurs C4
+
+Person(chercheur, "Chercheur", "Prépare, lance et analyse des simulations")
+Person(admin, "Administrateur HPC", "Exploite et surveille le système")
+
+System_Ext(idp, "Annuaire institutionnel", "Identités et authentification")
+System_Ext(forge, "Forge logicielle", "Code source et CI")
+System_Ext(archive, "Archive nationale", "Conservation à long terme")
+
+System_Boundary(boreal, "Boréal") {
+
+  Boundary(acces, "Accès", "Couche") {
+    Container(portail, "Portail web", "Open OnDemand", "Travaux, fichiers et sessions interactives")
+    Container(login, "Service de connexion", "OpenSSH, Linux", "Shell, compilation, soumission")
+    Container(transfert, "Service de transfert", "Globus", "Échanges de données volumineuses")
+  }
+
+  Boundary(controle, "Contrôle", "Couche") {
+    Container(api, "API des travaux", "slurmrestd, REST", "Soumission et suivi par programme")
+    Container(ordo, "Ordonnanceur", "slurmctld", "Files d'attente, priorités, allocation")
+    Container(compta, "Service de comptabilité", "slurmdbd", "Quotas et consommation d'heures")
+    ContainerDb(bdd, "Base de comptabilité", "MariaDB", "Projets, utilisateurs, historique")
+  }
+
+  Boundary(calcul, "Calcul", "Couche") {
+    Container(agent, "Agent de nœud", "slurmd", "Lance et isole les travaux sur chaque nœud")
+    Container(runtime, "Application parallèle", "Apptainer, MPI, CUDA", "Simulation sur CPU et GPU")
+    Container(registre, "Registre d'images", "Harbor, OCI", "Environnements logiciels versionnés")
+  }
+
+  Boundary(donnees, "Données", "Couche") {
+    ContainerDb(scratch, "Stockage de travail", "Lustre", "Fichiers parallèles à haut débit")
+    Container(hsm, "Moteur de migration", "Robinhood", "Purge et archive les données froides")
+  }
+
+  Boundary(observ, "Observabilité", "Couche") {
+    Container(tableaux, "Tableaux de bord", "Grafana", "Visualisation et alertes")
+    ContainerDb(metriques, "Base de métriques", "Prometheus", "Charge, énergie, état des nœuds")
+  }
+}
+
+' --- Utilisateurs ---
+Rel(chercheur, portail, "Gère ses travaux", "HTTPS")
+Rel(chercheur, login, "Se connecte", "SSH")
+Rel(chercheur, transfert, "Importe et exporte", "HTTPS")
+Rel(admin, ordo, "Configure", "scontrol")
+Rel(admin, tableaux, "Surveille", "HTTPS")
+
+' --- Accès ---
+Rel(portail, idp, "Authentifie", "OIDC")
+Rel(login, idp, "Authentifie", "LDAPS")
+Rel(portail, api, "Soumet et suit", "REST, JWT")
+Rel(login, ordo, "Soumet", "RPC Slurm")
+Rel(transfert, scratch, "Lit et écrit", "POSIX")
+
+' --- Contrôle et calcul ---
+Rel(api, ordo, "Relaie", "RPC Slurm")
+Rel(ordo, compta, "Vérifie les quotas", "RPC Slurm")
+Rel(compta, bdd, "Lit et écrit", "SQL")
+Rel(ordo, agent, "Alloue et lance", "RPC Slurm")
+Rel(agent, runtime, "Démarre", "cgroups")
+Rel(runtime, registre, "Récupère l'image", "OCI, HTTPS")
+Rel(runtime, scratch, "Lit et écrit", "MPI-IO, InfiniBand")
+Rel(forge, registre, "Publie les images", "OCI, HTTPS")
+
+' --- Données et observabilité ---
+Rel(hsm, scratch, "Analyse et purge", "Lustre")
+Rel(hsm, archive, "Archive", "S3")
+Rel(metriques, agent, "Collecte, via un exportateur", "HTTP")
+Rel(metriques, ordo, "Collecte, via un exportateur", "HTTP")
+Rel(tableaux, metriques, "Interroge", "PromQL")
+
+SHOW_LEGEND()
+@enduml

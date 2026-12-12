@@ -1,0 +1,12 @@
+[tools]
+# dot is used by PlantUML
+# but conda:graphviz latest is 14.1.2 (while current graphviz is 16.1.3) which doesn't seem to work for PlantUML on macOS.
+# "conda:graphviz" = "latest"
+"github:plantuml/plantuml" = { version = "latest", asset_pattern = "plantuml-[0-9]*.jar" }
+
+[tasks.plantuml]
+description = "PlantUML in current directory"
+# tools = { "github:plantuml/plantuml" = "latest", "conda:graphviz" = "latest" }
+tools = { "github:plantuml/plantuml" = "latest" }
+run = 'java -cp "{{ exec(command="mise where github:plantuml/plantuml") }}/*" -Djava.awt.headless=true net.sourceforge.plantuml.Run'
+dir = '{{ cwd }}'

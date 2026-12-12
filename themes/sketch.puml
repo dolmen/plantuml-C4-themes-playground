@@ -1,0 +1,13 @@
+' Theme: sketch (modern, drawn by hand in the spirit of Excalidraw)
+' Same colours and shapes as modern, with wobbly lines and Comic Relief,
+' a free lookalike of Comic Sans.
+
+!include modern.puml
+
+!option handwritten true
+!$LINE_THICKNESS = "1.5"
+
+!$FONT_NAME = "Comic Relief"
+' For SVG readers who do not have Comic Relief: SVGs do not embed it.
+!$FONT_FALLBACK = "Comic Sans MS"
+!$FONT_GENERIC = "cursive"

@@ -1,0 +1,29 @@
+' Theme: modern (neutral canvas, one hue per C4 level)
+' Palette only. The design itself is in _modern.puml.
+
+' Neutrals: canvas, boundary fill, external fill, main text, other text, outlines
+!$THEME_PAGE = "#FFFFFF"
+!$THEME_PANEL = "#F4F4F5"
+!$THEME_CARD = "#FFFFFF"
+!$THEME_INK = "#18181B"
+!$THEME_MUTED = "#52525B"
+!$THEME_OUTLINE = "#71717A"
+
+' C4 levels: fill, text, outline
+!$PERSON_BG_COLOR = "#27272A"
+!$PERSON_FONT_COLOR = "#FFFFFF"
+!$SYSTEM_BG_COLOR = "#E0E7FF"
+!$SYSTEM_FONT_COLOR = "#312E81"
+!$SYSTEM_BORDER_COLOR = "#4F46E5"
+!$CONTAINER_BG_COLOR = "#E0F2FE"
+!$CONTAINER_FONT_COLOR = "#0C4A6E"
+!$CONTAINER_BORDER_COLOR = "#0284C7"
+!$COMPONENT_BG_COLOR = "#CCFBF1"
+!$COMPONENT_FONT_COLOR = "#134E4A"
+!$COMPONENT_BORDER_COLOR = "#0D9488"
+
+' Tags
+!$CRITICAL_BG_COLOR = "#FFE4E6"
+!$CRITICAL_FONT_COLOR = "#881337"
+!$CRITICAL_BORDER_COLOR = "#E11D48"
+!$ASYNC_COLOR = "#7C3AED"

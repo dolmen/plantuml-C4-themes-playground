@@ -1,0 +1,22 @@
+/'
+ ' This PlantUML diagram is used with SVG output to detect if PlantUML is able
+ ' to load the font.
+ '
+ ' Each font has its own textLength signature for the text
+ ' "Hamburgefonstiv". So a text that shows the same textLength value as the one of the 'default' rectangle
+ ' can be declared as a font loading failure.
+ '
+ ' JAVA_TOOL_OPTIONS="-Djava.awt.headless=true -Dsun.java2d.fontpath=append:." plantuml --pipe --svg --disable-metadata 2>/dev/null <fonts-check.puml | grep -o -E '<text [^>]*>[^<]*</text>'
+ '
+ ' This command should show the same count as the declared rectangles:
+ ' JAVA_TOOL_OPTIONS="-Djava.awt.headless=true -Dsun.java2d.fontpath=append:." plantuml --pipe --svg --disable-metadata 2>/dev/null <fonts-check.puml | grep -o -E 'textLength="[^"]*"' | sort -u | wc -l
+ '
+ ' When a font is added in this directory, a new rectangle must be added.
+ '
+ ' Author: Olivier Mengué.
+ '/
+@startuml
+rectangle                    "Hamburgefonstiv" as default
+rectangle        "<font:Inter>Hamburgefonstiv</font>" as I
+rectangle "<font:Comic Relief>Hamburgefonstiv</font>" as CR
+@enduml
