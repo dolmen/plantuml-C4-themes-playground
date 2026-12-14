@@ -3,12 +3,12 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: local("Comic Relief"), url(https://fonts.gstatic.com/s/comicrelief/v2/BCauqZkHrvL55SZ8uaEhHMY2XA.ttf) format('truetype');
+  src: local("Comic Relief Regular"), local("ComicRelief-Regular"), url(https://fonts.gstatic.com/s/comicrelief/v2/BCauqZkHrvL55SZ8uaEhHMY2XA.ttf) format('truetype');
 }
 @font-face {
   font-family: 'Comic Relief';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: local("Comic Relief"), url(https://fonts.gstatic.com/s/comicrelief/v2/BCaxqZkHrvL55SZ8uaEhHMYO4D1FBg.ttf) format('truetype');
+  src: local("Comic Relief Bold"), local("ComicRelief-Bold"), url(https://fonts.gstatic.com/s/comicrelief/v2/BCaxqZkHrvL55SZ8uaEhHMYO4D1FBg.ttf) format('truetype');
 }

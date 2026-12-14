@@ -73,10 +73,22 @@ all-themes: $(THEMES:%=theme-%)
 $(THEMES:%=theme-%): theme-%: check-fonts
 	@$(MAKE) --no-print-directory all THEME=$* FONTS_CHECKED=1
 
-# CSS file to inject into SVG.
-# The CSS provided by Google Fonts is patched to prefer loading a local install of the font.
+# CSS file to inject into SVG: Google Fonts' CSS, changed so that browsers use
+# an installed copy of each face first. local() needs the face's own full name
+# or PostScript name, such as "Inter Bold Italic" or "Inter-BoldItalic", so
+# each block gets the names of its own style and weight.
 $(THEME_FONT_CSS):
-	curl -sfL '$(GOOGLE_FONTS_CSS)' | sed 's/src: /src: local("$(THEME_FONT)"), /' >"$@"
+	curl -sfL '$(GOOGLE_FONTS_CSS)' -o $@.tmp
+	awk -v family='$(THEME_FONT)' ' \
+	  /font-style:/  { italic = /italic/ } \
+	  /font-weight:/ { bold = /700/ } \
+	  /src:/ { \
+	    style = bold ? (italic ? "Bold Italic" : "Bold") : (italic ? "Italic" : "Regular"); \
+	    ps = family "-" style; gsub(/ /, "", ps); \
+	    sub(/src: /, "src: local(\"" family " " style "\"), local(\"" ps "\"), "); \
+	  } \
+	  { print }' $@.tmp > $@
+	@rm -f $@.tmp
 
 # Check, once per make command, that PlantUML draws with every bundled font.
 # fonts/fonts-check.puml draws a test word in each font, in a single PlantUML
