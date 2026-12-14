@@ -76,7 +76,7 @@ $(THEMES:%=theme-%): theme-%: check-fonts
 # CSS file to inject into SVG.
 # The CSS provided by Google Fonts is patched to prefer loading a local install of the font.
 $(THEME_FONT_CSS):
-	curl -sf --follow '$(GOOGLE_FONTS_CSS)' | sed 's/src: /src: local("$(THEME_FONT)"), /' >"$@"
+	curl -sfL '$(GOOGLE_FONTS_CSS)' | sed 's/src: /src: local("$(THEME_FONT)"), /' >"$@"
 
 # Check, once per make command, that PlantUML draws with every bundled font.
 # fonts/fonts-check.puml draws a test word in each font, in a single PlantUML
