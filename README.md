@@ -42,7 +42,7 @@ make THEME=sketch FORMAT=png
 Tooling is provided in the Makefile to:
 
 * headless call of `plantuml` with local fonts from this repo (imported from Google Fonts): installing fonts is not required to build (convenient for CI)
-* post-process SVG output of PlantUML to inject CSS for loading fonts from [Google Fonts](https://fonts.google.com/).
+* post-process SVG output of PlantUML to inject CSS for loading fonts from [Google Fonts](https://fonts.google.com/) as a fallback if the font isn't installed.
 
 ## License
 

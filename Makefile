@@ -46,6 +46,7 @@ OUTPUTS  := $(DIAGRAMS:diagrams/%.puml=$(OUT_DIR)/%.$(FORMAT))
 THEME_FONT := $(shell sed -n 's/^!\$$FONT_NAME ?*= "\(.*\)"/\1/p' \
   themes/$(THEME).puml themes/_modern.puml | head -n 1)
 GOOGLE_FONTS_CSS := https://fonts.googleapis.com/css2?family=$(subst $(space),+,$(THEME_FONT)):wght@400;700&display=swap
+THEME_FONT_CSS := fonts/$(subst $(space),-,$(THEME_FONT)).css
 
 ifeq ($(filter $(THEME),$(THEMES)),)
 $(error Unknown theme "$(THEME)". Available themes: $(THEMES))
@@ -58,12 +59,12 @@ all: $(OUTPUTS)
 
 # PlantUML resolves a relative -o against the source file, hence $(CURDIR).
 # The output is named after the source file, so keep a bare @startuml there.
-$(OUT_DIR)/%.$(FORMAT): diagrams/%.puml $(wildcard themes/_*.puml lang/*.puml) themes/modern.puml themes/$(THEME).puml $(FONTS) | check-fonts
+$(OUT_DIR)/%.$(FORMAT): diagrams/%.puml $(wildcard themes/_*.puml lang/*.puml) themes/modern.puml themes/$(THEME).puml $(FONTS) $(THEME_FONT_CSS) | check-fonts
 	@mkdir -p $(@D)
 	$(PLANTUML) -charset UTF-8 -t$(FORMAT) -DTHEME=$(THEME) -o "$(CURDIR)/$(@D)" $<
 ifeq ($(FORMAT)-$(GOOGLE_FONTS),svg-yes)
-	@CSS='$(GOOGLE_FONTS_CSS)' perl -0pi -e \
-	  's{(<svg\b[^>]*>)}{$$1<style><![CDATA[\@import url("$$ENV{CSS}");]]></style>}' $@
+	@perl -0pi -e \
+	  's{(<svg\b[^>]*>)}{open(my $$f, "$(THEME_FONT_CSS)") or die "$(THEME_FONT_CSS): $$!";local $$/; "$$1<style><![CDATA[".<$$f>."]]></style>"}e' $@
 endif
 
 all-themes: $(THEMES:%=theme-%)
@@ -71,6 +72,11 @@ all-themes: $(THEMES:%=theme-%)
 # The fonts are checked here once, so the theme builds skip it.
 $(THEMES:%=theme-%): theme-%: check-fonts
 	@$(MAKE) --no-print-directory all THEME=$* FONTS_CHECKED=1
+
+# CSS file to inject into SVG.
+# The CSS provided by Google Fonts is patched to prefer loading a local install of the font.
+$(THEME_FONT_CSS):
+	curl -sf --follow '$(GOOGLE_FONTS_CSS)' | sed 's/src: /src: local("$(THEME_FONT)"), /' >"$@"
 
 # Check, once per make command, that PlantUML draws with every bundled font.
 # fonts/fonts-check.puml draws a test word in each font, in a single PlantUML
