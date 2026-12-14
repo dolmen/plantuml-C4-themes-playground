@@ -45,7 +45,7 @@ OUTPUTS  := $(DIAGRAMS:diagrams/%.puml=$(OUT_DIR)/%.$(FORMAT))
 # The theme's font: its own $FONT_NAME, or else the default in _modern.puml.
 THEME_FONT := $(shell sed -n 's/^!\$$FONT_NAME ?*= "\(.*\)"/\1/p' \
   themes/$(THEME).puml themes/_modern.puml | head -n 1)
-GOOGLE_FONTS_CSS := https://fonts.googleapis.com/css2?family=$(subst $(space),+,$(THEME_FONT)):wght@400;700&display=swap
+GOOGLE_FONTS_CSS := https://fonts.googleapis.com/css2?family=$(subst $(space),+,$(THEME_FONT)):ital,wght@0,400;1,400&family=$(subst $(space),+,$(THEME_FONT)):ital,wght@0,700;1,700&display=swap
 THEME_FONT_CSS := fonts/$(subst $(space),-,$(THEME_FONT)).css
 
 ifeq ($(filter $(THEME),$(THEMES)),)
