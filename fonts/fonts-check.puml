@@ -16,7 +16,11 @@
  ' Author: Olivier Mengué.
  '/
 @startuml
-rectangle                    "Hamburgefonstiv" as default
-rectangle        "<font:Inter>Hamburgefonstiv</font>" as I
-rectangle "<font:Comic Relief>Hamburgefonstiv</font>" as CR
+rectangle                       "Hamburgefonstiv" as default
+rectangle           "<font:Inter>Hamburgefonstiv</font>" as I           ' Inter Regular
+rectangle        "<font:Inter><i>Hamburgefonstiv</i></font>" as Ii      ' Inter Italic
+rectangle        "<font:Inter><b>Hamburgefonstiv</b></font>" as Ib      ' Inter Bold
+rectangle     "<font:Inter><i><b>Hamburgefonstiv</b></i></font>" as Iib ' Inter Bold Italic
+rectangle    "<font:Comic Relief>Hamburgefonstiv</font>" as CR          ' Comic Relief Regular
+rectangle "<font:Comic Relief><b>Hamburgefonstiv</b></font>" as CRb     ' Comic Relief Bold
 @enduml
