@@ -8,8 +8,11 @@
  ' "Hamburgefonstiv". So a text that shows the same textLength value as the one of the 'default' rectangle
  ' can be declared as a font loading failure.
  '
- ' For the default font (which should be distinct from any font install we are checking) we use 'NoSuchFont'
- ' because I found out that Inter Regular is the default in some Linux environments.
+ ' In some Linux environments that default is Inter itself, so "Hamburgefonstiv" alone
+ ' would measure the same in both rectangles. Hence the trailing <U+25AF> ('▯'), a glyph that none of
+ ' the fonts checked here have: Java's default font fills it from another font, while a font loaded
+ ' by name draws its own "missing glyph" box, of another width. So the widths differ even when the
+ ' default font is one of the fonts checked here.
  '
  ' JAVA_TOOL_OPTIONS="-Djava.awt.headless=true -Dsun.java2d.fontpath=append:." plantuml --pipe --svg --disable-metadata 2>/dev/null <fonts-check.puml | grep -o -E '<text [^>]*>[^<]*</text>'
  '
@@ -19,13 +22,13 @@
  ' Author: Olivier Mengué.
  '/
 @startuml
-rectangle      "<font:NoSuchFont>Hamburgefonstiv</font>"         as fallback
+rectangle    "<font:No Such Font>Hamburgefonstiv<U+25AF></font>"         as default
 
-rectangle           "<font:Inter>Hamburgefonstiv</font>"         as InterRegular
-rectangle        "<font:Inter><i>Hamburgefonstiv</i></font>"     as InterItalic
-rectangle        "<font:Inter><b>Hamburgefonstiv</b></font>"     as InterBold
-rectangle     "<font:Inter><i><b>Hamburgefonstiv</b></i></font>" as InterBoldItalic
+rectangle           "<font:Inter>Hamburgefonstiv<U+25AF></font>"         as InterRegular
+rectangle        "<font:Inter><i>Hamburgefonstiv<U+25AF></i></font>"     as InterItalic
+rectangle        "<font:Inter><b>Hamburgefonstiv<U+25AF></b></font>"     as InterBold
+rectangle     "<font:Inter><i><b>Hamburgefonstiv<U+25AF></b></i></font>" as InterBoldItalic
 
-rectangle    "<font:Comic Relief>Hamburgefonstiv</font>"         as ComicReliefRegular
-rectangle "<font:Comic Relief><b>Hamburgefonstiv</b></font>"     as ComicReliefBold
+rectangle    "<font:Comic Relief>Hamburgefonstiv<U+25AF></font>"         as ComicReliefRegular
+rectangle "<font:Comic Relief><b>Hamburgefonstiv<U+25AF></b></font>"     as ComicReliefBold
 @enduml
